@@ -527,7 +527,7 @@
             </div>
 
             <div class="footer">
-                If you're in crisis, call iCall India: <a href="tel:9152987821">9152987821</a> (24/7, free) | 
+                If you're in crisis, call iCall India: <a href="tel:9152987821">9152987821</a> (24/7, free) |
                 <a href="#privacy">Privacy</a>
             </div>
         </div>
@@ -681,7 +681,7 @@
             fetch("/api/chat", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ message, mode: currentMode })
+                body: JSON.stringify({ messages: [{ role: "user", content: message }], mode: currentMode })
             })
                 .then(r => r.json())
                 .then(data => {
